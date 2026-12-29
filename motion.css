@@ -67,11 +67,51 @@ h1 .letter{display:inline-block;color:inherit;transition:translate .44s var(--ea
 @media(max-width:720px){#deck{height:min(45svh,71vw)}}
 @media(prefers-reduced-motion:reduce){.tile:hover img{scale:1}}
 @font-face{font-family:Anton;src:url('Anton.ttf') format('truetype');font-display:swap}
+.brand img{width:clamp(82px,10vw,148px);height:auto;display:block}
+.dev-head{position:relative;min-height:22vw}
+.dev-toolbar,.dev-toolbar div{display:flex;align-items:center;gap:7px}
+.dev-toolbar{margin:8px 0 34px;border-bottom:1px solid #1116;padding-bottom:20px;justify-content:space-between;font-size:15px;font-weight:bold}
+.dev-toolbar button{border:1px solid #17171755;padding:12px 21px;border-radius:28px}
+.dev-toolbar button[aria-pressed="true"],.dev-toolbar button:hover{background:#121213;color:white}
+.dev-toolbar a:hover{color:#111;text-decoration:underline}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 1.8vw}
+.projects a{display:flex;flex-direction:column;gap:10px;min-width:0}
+.projects a:hover{color:#121213}
+.projects strong{font:normal clamp(25px,2.7vw,68px)/1.13 Anton;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px}
+.projects strong span{font:normal 25px Arial;transition:transform .28s}
+.projects a:hover span{transform:translate(3px,-3px)}
+.projects p{margin:0;max-width:38ch;line-height:1.45;font-size:clamp(14px,1.08vw,19px)}
+.project-image{overflow:hidden;aspect-ratio:1.54;border-radius:8px;background:#111;display:grid;place-items:center;margin-bottom:10px}
+.project-image img{width:100%;height:100%;min-height:0;object-fit:cover;transition:transform .7s var(--ease)}
+.projects a:hover img{transform:scale(1.055)}
+#development a:nth-child(2) .project-image{background:radial-gradient(circle at 50% 50%,#44283d,#100e12 75%)}
+#development a:nth-child(3) .project-image{background:radial-gradient(circle at 50% 50%,#293652,#0d1016 72%)}
+#development a:is(:nth-child(2),:nth-child(3)) img{width:39%;height:auto;filter:drop-shadow(0 16px 16px #0005)}
+#development a:nth-child(n+4){grid-column:1/-1;display:grid;grid-template-columns:18% 33% 1fr;align-items:center;border-top:1px solid #14141455;padding:23px 0;transition:background .3s,color .3s,padding .3s}
+#development a:nth-child(n+4) strong{font-size:clamp(22px,2vw,40px);padding-right:3vw;align-items:center}
+#development a:nth-child(n+4):hover{background:#151516;color:#fff;padding-inline:16px}
+#development{row-gap:0}
+#development a:nth-child(-n+3){margin-bottom:40px}
+@media(max-width:760px){
+ .dev-head{min-height:38vw}
+ .dev-toolbar{font-size:13px}
+ .dev-toolbar button{padding:10px 12px}
+ .projects{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+ #development a:nth-child(n+4){grid-template-columns:1fr;gap:6px;padding:20px 0}
+ #development a:nth-child(n+4) p{max-width:none}
+ .projects small{font-size:10px}
+ .projects strong{font-size:22px}
+}
+@media(max-width:600px){
+ #development{grid-template-columns:1fr}
+ .brand img{width:80px}
+ .projects strong span{font-size:19px}
+}
 #aurora.cinema{mix-blend-mode:normal;opacity:.94;mask-image:linear-gradient(to bottom,#0004,#000 22%,#000 85%,#0004)}
 header:has(.cinema){background:radial-gradient(ellipse at 42% 34%,#282d18,transparent 58%),#0a0a0b}
 header:has(.cinema) #glow{opacity:.22}
 .copy h1{text-shadow:0 6px 40px #0007}
-#wave.sculpted{height:25vw;top:7%;pointer-events:none}
+#wave.sculpted{height:25vw;top:-3.8vw;pointer-events:none}
 #wave.sculpted i{display:none}
 #wave canvas{width:100%;height:100%}
 .reel-launch{padding:14px 21px;border-radius:28px;background:#151515;color:white;font:600 14px Arial;white-space:nowrap;margin-right:auto}
@@ -99,7 +139,7 @@ header:has(.cinema) #glow{opacity:.22}
  .actions .reel-launch{height:36px;font-size:12px}
  .actions svg{width:15px}
  .copy p,.controls{text-shadow:0 2px 6px #000;background:radial-gradient(ellipse,#08080988,transparent 73%)}
- #wave.sculpted{height:38vw;top:19%;right:2%}
+ #wave.sculpted{height:35vw;top:0;right:-2%}
  .reel-launch{padding:9px 13px;font-size:12px}
  #reel .bar{gap:10px}
  #reel>small{font-size:10px}
