@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SINAB — Editor & Motion Designer</title><link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="motion.css">
+<body>
+<header id="top">
+<canvas id="aurora" aria-hidden="true"></canvas>
+<nav><a class="brand" href="#top"><svg width="37" height="28" viewBox="0 0 42 30" fill="currentColor"><path d="M0 29 13 1h8L8 29zm11 0L24 1h8L19 29zm11 0L35 1h7L29 29z"/></svg>SINAB</a><div class="row"><a href="#work">Work <sup>62</sup></a><a href="#code">Code</a><a href="#about">About</a></div><button id="pause" aria-label="Pause motion">Ⅱ</button></nav>
+<div class="hero">
+<div class="copy"><small><i></i> Portfolio &nbsp; / &nbsp; 2026</small><h1>SINAB<span>.</span></h1><p>Video Editor <em>&</em><br> Motion Designer</p><div class="actions"><a class="cta" href="#work">Explore work <span>↘</span></a><button class="reel-launch" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 22 7v10l-10 5-10-5V7zm0 20V12L2 7m10 5 10-5"/></svg>3D Reel</button></div></div>
+<div class="show"><div id="deck" aria-label="Featured films"></div>
+<div class="controls"><button id="back" aria-label="Previous featured film">←</button><button id="now"></button><button id="next" aria-label="Next featured film">→</button></div></div></div>
+<div class="edge"><small id="counter"></small><div class="timeline"></div><small>Selected cuts</small></div>
+</header>
+<main id="work"><div class="bar"><h2>WORK<sup>62</sup></h2><button class="reel-launch" hidden>3D Reel ↗</button><input id="query" type="search" placeholder="Search projects" aria-label="Search projects"></div>
+<div class="bar"><div id="filters"></div><button id="mode">☷ &nbsp; List</button></div>
+<div id="folders" hidden><div class="folderNav"><button id="up">← All events</button><strong id="directory"></strong><small id="totals"></small></div><div id="shelf"></div></div>
+<div id="wall"></div><button id="more">Show more ↓</button></main>
+<section id="code"><small>02 / Development</small><h2>CODE<span>_</span></h2><div class="bar"><p>Programming projects</p><small>Coming soon</small></div><div id="wave" aria-hidden="true"></div></section>
+<section id="about"><button id="portrait" aria-label="Switch portrait"><img src="portrait.jpg" alt="SINAB in a car mirror"><img src="sina.jpg" alt="SINAB outdoors"><b>↻</b></button><div><small>03 / About</small><h2>I’M SINAB<span>.</span></h2><p>I edit video, design motion and write code.</p><a class="cta" href="#top">Back to top ↑</a></div></section>
+<dialog><div class="bar"><small id="info"></small><button id="exit" aria-label="Close">✕</button></div><video controls playsinline id="film"></video><div class="bar"><button id="previous" aria-label="Previous film">←</button><strong id="caption"></strong><button id="forward" aria-label="Next film">→</button></div><p id="error" role="status"></p></dialog>
+<dialog id="reel" aria-label="3D film archive">
+<div class="bar"><small>All films &nbsp; / &nbsp; <span class="reel-index"></span></small><button data-exit aria-label="Close reel">✕</button></div>
+<div class="stage" tabindex="0" aria-label="Drag to browse, or use arrow keys and press Enter to play"></div>
+<div class="bar"><button data-prev aria-label="Previous poster">←</button><button class="reel-title" aria-live="polite"></button><button data-next aria-label="Next poster">→</button></div>
+<small>Drag to browse &nbsp; / &nbsp; Select to play</small>
+</dialog>
+<div id="pointer" aria-hidden="true"></div>
+<script src="films.js"></script><script src="studio.js"></script><script src="cinema.js"></script><script src="motion.js"></script></body></html>
