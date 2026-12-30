@@ -6,7 +6,7 @@
 <title>SINAB — Video Editor &amp; Photographer | Resume</title>
 <meta name="description" content="Sina’s experience in video editing, videography, photography and motion design at Rafcut Studio and Parsik Studio.">
 <link rel="preload" href="Anton.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="resume.css">
+<link rel="stylesheet" href="resume.css?v=family1">
 </head>
 <body id="top">
 <nav aria-label="Main"><a class="brand" href="index.html" aria-label="RAFCUT home"><img src="rafcut.png" alt="RAFCUT"></a>
@@ -23,9 +23,9 @@
 <div class="contact"><a href="mailto:sinab.work@gmail.com">sinab.work@gmail.com</a><a href="https://www.instagram.com/sinabeyki/" target="_blank" rel="noopener">@sinabeyki ↗</a></div>
 <div class="printlink"><a href="https://woassinab.github.io/sinab-portfolio/">woassinab.github.io/sinab-portfolio</a></div>
 </div>
-<button class="portrait" type="button" aria-label="Switch portraits" aria-pressed="false">
-<img src="sina.jpg" alt="Sina wearing sunglasses outdoors"><img src="portrait.jpg" alt="Sina in a car mirror">
-<span class="finder" aria-hidden="true"></span><span class="counter">01 / 02</span><span class="swap" aria-hidden="true">↻</span>
+<button class="portrait" type="button" aria-label="Childhood family photo. Show next portrait">
+<img class="current" src="childhood.jpg" alt="Childhood family photo" fetchpriority="high"><img src="sina.jpg" alt="Sina wearing sunglasses outdoors"><img src="portrait.jpg" alt="Sina in a car mirror">
+<span class="finder" aria-hidden="true"></span><span class="counter">01 / 03</span><span class="swap" aria-hidden="true">↻</span>
 </button>
 </header>
 <section class="paper" id="experience">
@@ -55,10 +55,14 @@
 <footer><a href="index.html#work">Explore all films ↗</a><a href="#top">Back to top ↑</a></footer>
 <script>
 const portrait=document.querySelector('.portrait')
+const photos=portrait.querySelectorAll('img')
+let frame=0
 portrait.onclick=()=>{
- const flip=portrait.getAttribute('aria-pressed')!=='true'
- portrait.setAttribute('aria-pressed',String(flip))
- portrait.querySelector('.counter').textContent=flip?'02 / 02':'01 / 02'
+ photos[frame].classList.remove('current')
+ frame=(frame+1)%photos.length
+ photos[frame].classList.add('current')
+ portrait.setAttribute('aria-label',photos[frame].alt+'. Show next portrait')
+ portrait.querySelector('.counter').textContent='0'+(frame+1)+' / 03'
 }
 </script>
 </body></html>
