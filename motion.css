@@ -261,3 +261,15 @@ header:has(.cinema) #glow{opacity:.22}
  #filters button:not(.active):hover{background:none;color:inherit}
  .tile:hover img{scale:1}
 }
+
+/* Keep touch covers on a stable, pre-sized surface. */
+.projects.compact-cards .project-image{display:block;position:relative;isolation:auto;aspect-ratio:160/104}
+.projects.compact-cards .project-image img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;filter:none;rotate:none;translate:none;scale:none;transform:none;transition:none;border-radius:0}
+.projects.compact-cards .original-cover img{object-fit:contain}
+@media (pointer:coarse),(max-width:760px){
+ #wall,.folder,.folder .case,.tile .still{perspective:none;transform-style:flat}
+ #wall .tile,#wall .still,#wall .still img{opacity:1;transform:none;translate:none;scale:none;transition:none}
+ #wall .still:after{display:none}
+ .folder .flap{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .folder{animation:none}
+}

@@ -71,11 +71,11 @@ function motion(){
  document.body.classList.toggle('paused',paused)
  $('#pause').textContent=paused?'▶':'Ⅱ'
  $('#pause').ariaLabel=paused?'Resume motion':'Pause motion'
- if(paused){stop(deck);stop(wall);mobileCard=null}
+ if(paused){stop(deck);stop(wall)}
  rotate(active)
 }
 $('#pause').onclick=()=>{paused=!paused;motion()}
-let mobileCard=null,mobileTimer
+
 motion()
 function openFilm(f,collection){
  queue=collection;playing=f;clearTimeout(autoTimer)
@@ -86,7 +86,7 @@ function openFilm(f,collection){
   dialog.showModal()
   revealPlayer(image)
  }
- stop(wall);stop(deck);mobileCard=null
+ stop(wall);stop(deck)
  $('#error').textContent=''
  $('#caption').textContent=f.title
  $('#info').textContent=label(f)+' / Full film'
@@ -194,7 +194,7 @@ up.onclick=()=>{
  all('.folder').find(b=>b.querySelector('strong').textContent===last)?.focus({preventScroll:true})
 }
 function filter(){
- observer.disconnect();stop(wall);mobileCard=null;wall.replaceChildren();shown=0
+ observer.disconnect();stop(wall);wall.replaceChildren();shown=0
  const term=$('#query').value.toLowerCase().trim()
  results=sorted.filter(f=>(category==='All'||category===f.category||category===f.also||(category==='UAE'&&emirates(f)))&&(!folder||brand(f)===folder)&&
   [f.title,f.category,brand(f),f.event,f.also,emirates(f)?"UAE United Arab Emirates":""].join(' ').toLowerCase().includes(term))
@@ -235,17 +235,6 @@ function frame(t){
   check=t
   const live=deck.querySelector('video')
   if(live?.duration)progress.style.setProperty('--progress',(active+live.currentTime/live.duration)/picks.length*100+'%')
-  if(innerWidth<=720&&!heroVisible&&matchMedia('(hover:none)').matches){
-   const card=document.elementFromPoint(innerWidth*.29,innerHeight*.49)?.closest('.tile')
-   if(card!==mobileCard){
-    clearTimeout(mobileTimer)
-    if(mobileCard)fadeCover(mobileCard)
-    mobileCard=card
-    if(card)mobileTimer=setTimeout(()=>{
-     if(card===mobileCard&&!paused&&!heroVisible&&!dialog.open&&card.isConnected)silent(card,results[Array.from(wall.children).indexOf(card)])
-    },1050)
-   }
-  }
  }
  if(waveVisible&&!window.paintCode?.(t,x,y))lines.forEach((line,i)=>{line.style.height=(9+76*Math.abs(Math.sin(t*.002+i*.19)*Math.cos(i*.1+x*5)))+'%'})
 }
