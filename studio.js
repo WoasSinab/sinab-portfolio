@@ -143,7 +143,8 @@ function flag(node){
  badge.innerHTML='<i></i>'
  node.prepend(badge)
 }
-const brand=f=>f.event || (f.title.startsWith('Gather ×')?'Haman':f.title.split(' — ')[0])
+const brandFolders=new Map([[2,'Arghavan'],[3,'Arghavan'],[52,'Construction'],[62,'Construction']])
+const brand=f=>brandFolders.get(f.id) || f.event || (f.title.startsWith('Gather ×')?'Haman':f.title.split(' — ')[0])
 const emirates=f=>[38,48].includes(f.id)
 const label=f=>f.category+(emirates(f)?' · UAE':'')
 const shelf=$('#shelf'), up=$('#up')
@@ -196,7 +197,7 @@ function filter(){
  observer.disconnect();stop(wall);mobileCard=null;wall.replaceChildren();shown=0
  const term=$('#query').value.toLowerCase().trim()
  results=sorted.filter(f=>(category==='All'||category===f.category||category===f.also||(category==='UAE'&&emirates(f)))&&(!folder||brand(f)===folder)&&
-  [f.title,f.category,f.event,f.also,emirates(f)?"UAE United Arab Emirates":""].join(' ').toLowerCase().includes(term))
+  [f.title,f.category,brand(f),f.event,f.also,emirates(f)?"UAE United Arab Emirates":""].join(' ').toLowerCase().includes(term))
  $('#work sup').textContent=results.length
  brandShelf()
  if(wall.hidden){$('#more').hidden=true;return}
