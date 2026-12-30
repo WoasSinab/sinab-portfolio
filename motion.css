@@ -273,3 +273,11 @@ header:has(.cinema) #glow{opacity:.22}
  .folder .flap{backdrop-filter:none;-webkit-backdrop-filter:none}
  .folder{animation:none}
 }
+
+/* Resume nav */
+@media(max-width:540px){
+ nav .row{gap:clamp(9px,3vw,16px);font-size:clamp(11px,3vw,13px)}
+ nav .row sup{display:none}
+ nav .brand img{width:clamp(62px,18vw,82px)}
+ nav{gap:6px}
+}

@@ -249,3 +249,9 @@ requestAnimationFrame(frame)
 /* Touch layout */
 film.addEventListener('loadedmetadata',()=>film.classList.toggle('landscape',film.videoWidth>film.videoHeight))
 film.addEventListener('emptied',()=>film.classList.remove('landscape'))
+
+const linkedFilm=new URLSearchParams(location.search).get('film')
+if(linkedFilm){
+ const selected=films.find(f=>String(f.id)===linkedFilm)
+ if(selected){$('#query').value=selected.title;filter()}
+}
