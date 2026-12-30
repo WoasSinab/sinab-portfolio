@@ -89,9 +89,10 @@ function openFilm(f,collection){
  stop(wall);stop(deck);mobileCard=null
  $('#error').textContent=''
  $('#caption').textContent=f.title
- $('#info').textContent=f.category+' / Silent preview'
+ $('#info').textContent=label(f)+' / Full film'
+ if(emirates(f))flag($('#info'))
 
- film.poster=still(f);film.src=clip(f);film.loop=true;film.muted=true
+ film.poster=still(f);film.src=(location.protocol==='file:'?'https://woassinab.github.io/sinab-portfolio/':'')+'watch/'+f.id+'.mp4';film.loop=false;film.muted=false
  if(!entering&&!paused)film.animate([{clipPath:'inset(0 46%)',opacity:.25},{clipPath:'inset(0)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.85,.19,1)'})
  film.play().catch(()=>{})
 }
@@ -104,7 +105,7 @@ function revealPlayer(image){
   {transform:'translate(0,0) scale(1)',opacity:1,borderRadius:'14px'}],
   {duration:540,easing:'cubic-bezier(.20,.85,.19,1)'})
 }
-film.onerror=()=>{if(film.hasAttribute('src')){$('#error').textContent='Preview unavailable. Please try again.'}}
+film.onerror=()=>{if(film.hasAttribute('src')){$('#error').textContent='Film unavailable. Please try again.'}}
 $('#exit').onclick=()=>dialog.close()
 dialog.onclose=()=>{film.pause();film.removeAttribute('src');film.load();if(scrollY<innerHeight*.8)rotate(active)}
 dialog.onclick=e=>{if(e.target===dialog&&e.target.getBoundingClientRect().top>e.clientY)dialog.close()}
@@ -118,13 +119,14 @@ function more(){
  results.slice(shown,shown+12).forEach((f,i)=>{
   const b=document.createElement('button')
   b.className='tile wait';b.style.transitionDelay=(i%4)*55+'ms'
-  b.innerHTML='<span class="still"><img loading="lazy" alt="" src="'+still(f)+'"></span><strong>'+f.title+'</strong><small>'+f.category+'</small>'
+  b.innerHTML='<span class="still"><img loading="lazy" alt="" src="'+still(f)+'"></span><strong>'+f.title+'</strong><small>'+label(f)+'</small>'
   let timer
   b.onmouseenter=()=>{
    if(matchMedia('(hover:hover)').matches)timer=setTimeout(()=>{if(!paused&&!dialog.open&&b.isConnected&&b.matches(':hover'))silent(b,f)},340)
   }
   b.onmouseleave=()=>{clearTimeout(timer);fadeCover(b)}
   b.onclick=()=>openFilm(f,results)
+  if(emirates(f))flag(b.querySelector('small'))
   wall.append(b);observer.observe(b)
  })
  shown+=12
@@ -133,30 +135,47 @@ function more(){
 }
 const sorted=[...picks,...films.filter(f=>!picks.includes(f))]
 let folder=''
-const eventGroups=['Vira','Hengameh','Enqelab','Haman']
+function flag(node){
+ const badge=document.createElement('span')
+ badge.className='emirates'
+ badge.title='United Arab Emirates'
+ badge.setAttribute('aria-hidden','true')
+ badge.innerHTML='<i></i>'
+ node.prepend(badge)
+}
+const brand=f=>f.event || (f.title.startsWith('Gather ×')?'Haman':f.title.split(' — ')[0])
+const emirates=f=>[38,48].includes(f.id)
+const label=f=>f.category+(emirates(f)?' · UAE':'')
 const shelf=$('#shelf'), up=$('#up')
-function eventShelf(){
- const browsing=category==='Events'&&!folder
- $('#folders').hidden=category!=='Events'
+function brandShelf(){
+ const browsing=!folder && !$('#query').value.trim()
+ $('#folders').hidden=false
  up.hidden=!folder
  shelf.hidden=!browsing
  wall.hidden=browsing
  $('#mode').hidden=browsing
  shelf.replaceChildren()
- if(category!=='Events')return
- $('#directory').textContent=folder||'Event folders'
+
+ $('#directory').textContent=folder||(browsing?(category==='All'?'Brands':category+' / Brands'):'Search results')
  $('#totals').textContent=results.length+' film'+(results.length===1?'':'s')
  if(!browsing)return
- for(const name of eventGroups){
-  const contents=results.filter(item=>item.event===name)
+ const groups=new Map()
+ for(const f of results){const key=brand(f);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(f)}
+ for(const [name,contents] of [...groups].sort((a,b)=>b[1].length-a[1].length)){
+
   if(!contents.length)continue
   const btn=document.createElement('button')
   btn.className='folder'
   const unit=contents.length===1?'film':'films'
   btn.ariaLabel='Open '+name+' · '+contents.length+' '+unit
-  const coverOrder=[36,30,26,23,21]
-  const covers=[...contents].sort((a,b)=>(coverOrder.indexOf(a.id)+1||99)-(coverOrder.indexOf(b.id)+1||99)).slice(0,3).reverse().map(f=>'<img alt="" src="'+still(f)+'">').join('')
+  const coverOrder=[36,30,26,24,21,19,11,15,56,41]
+  const covers=[...contents].sort((a,b)=>(coverOrder.indexOf(a.id)+1||99)-(coverOrder.indexOf(b.id)+1||99)).slice(0,3).reverse().map(f=>'<img alt="" loading="lazy" src="'+(emirates(f)?'frames/'+f.id+'.jpg':still(f))+'">').join('')
   btn.innerHTML='<span class="case"><span class="prints">'+covers+'</span><span class="flap"><small>'+String(contents.length).padStart(2,'0')+' / '+unit+'</small><b>↗</b></span></span><strong>'+name+'</strong>'
+  const meta=document.createElement('small')
+  meta.className='folder-tags'
+  meta.textContent=[...new Set(contents.map(label))].join(' / ')
+  if(contents.some(emirates))flag(meta)
+  btn.append(meta)
   btn.onclick=()=>{
    folder=name
    filter()
@@ -165,10 +184,10 @@ function eventShelf(){
   }
   shelf.append(btn)
  }
- if(!results.length)shelf.textContent='No matching events.'
+ if(!results.length)shelf.textContent='No matching films.'
 }
 up.onclick=()=>{
- const last=folder
+ const last=folder;$('#query').value=''
  folder=''
  filter()
  all('.folder').find(b=>b.querySelector('strong').textContent===last)?.focus({preventScroll:true})
@@ -176,17 +195,18 @@ up.onclick=()=>{
 function filter(){
  observer.disconnect();stop(wall);mobileCard=null;wall.replaceChildren();shown=0
  const term=$('#query').value.toLowerCase().trim()
- results=sorted.filter(f=>(category==='All'||category===f.category||category===f.also)&&(!folder||f.event===folder)&&
-  [f.title,f.category,f.event,f.also].join(' ').toLowerCase().includes(term))
+ results=sorted.filter(f=>(category==='All'||category===f.category||category===f.also||(category==='UAE'&&emirates(f)))&&(!folder||brand(f)===folder)&&
+  [f.title,f.category,f.event,f.also,emirates(f)?"UAE United Arab Emirates":""].join(' ').toLowerCase().includes(term))
  $('#work sup').textContent=results.length
- eventShelf()
+ brandShelf()
  if(wall.hidden){$('#more').hidden=true;return}
  if(!results.length)wall.innerHTML='<p>No matching films.</p>'
  more()
 }
-for(const key of ['All',...new Set(films.map(f=>f.category))]){
+for(const key of ['All',...new Set(films.map(f=>f.category)),'UAE']){
  const b=document.createElement('button');b.textContent=key;b.classList.toggle('active',key==='All')
- b.onclick=()=>{$('#filters .active').classList.remove('active');b.classList.add('active');category=key;folder='';filter()}
+ if(key==='UAE')flag(b)
+ b.onclick=()=>{$('#filters .active').classList.remove('active');b.classList.add('active');category=key;folder='';$('#query').value='';filter()}
  $('#filters').append(b)
 }
 $('#query').oninput=filter;$('#more').onclick=more

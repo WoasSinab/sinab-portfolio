@@ -1,40 +1,13 @@
-(() => {
- const github='https://github.com/WoasSinab',framer='https://sinab.framer.website'
- const dev=[
-  ['Sintab','Browser extension','A new tab with weather, quick search and nine visual themes.','Sintab','Sintab-aurora.png'],
-  ['Sinema','Desktop app','A Windows film and series library with IMDb details.','Sinema','Sinema-icon-512.png'],
-  ['SinPrice','Browser extension','Live market prices with cached quotes and badge alerts.','SinPrice','SinPrice-icon.png'],
-  ['Zara','React','A fashion storefront with category browsing, a side menu and search.','zara'],
-  ['Math Tools','React','A calculator, unit converter and math game in one place.','MathToolJsx'],
-  ['QR React','React','A URL-to-QR generator that updates as you type.','QR-React'],
-  ['Diatom Bank','React','A banking landing page covering cards, billing and business services.','DiatomBank'],
-  ['Tarkhineh','React','A restaurant homepage with a menu and branch finder.','tarkhineh'],
-  ['Designer Portfolio','React','An earlier portfolio with selected projects and awards.','Designer-Portfolio'],
-  ['Designer 2','React','A second take on my personal portfolio.','Designer-2']
- ]
- const design=[
-  ['Farahi Construction Company','Design & development','farahi-construction-company'],
-  ['Buxi','Transit app','buxi'],
-  ['Zara','Fashion retail','zara-redesign'],
-  ['NEX Bank','Digital banking','nex-bank'],
-  ['Khatoun Shop','Flower shop','khatoun-shop'],
-  ['Narenji Agency','Agency website','narenji-agency','jpg'],
-  ['Lux Agency','Agency website','lux-agency','jpg'],
-  ['Portfolio','Personal site','portfolio','jpg'],
-  ['Portfolio 2','Personal site','portfolio-2','jpg']
- ]
- const code=document.querySelector('#development'),ui=document.querySelector('#ui-work')
- const link=(url,body)=>'<a href="'+url+'" target="_blank" rel="noopener">'+body+'</a>'
- const title=(name,type)=>'<small>'+type+'</small><strong>'+name+' <span aria-hidden="true">↗</span></strong>'
- const preview=(path)=>'<div class="project-image"><img src="projects/'+path+'" alt="" loading="lazy" decoding="async"></div>'
- code.innerHTML=dev.map(([name,type,about,repo,img])=>link(github+'/'+repo,(img?preview(img):'')+title(name,type)+'<p>'+about+'</p>')).join('')
- ui.innerHTML=design.map(([name,type,slug,ext])=>link(framer+'/work/'+slug,preview('preview-'+slug+'.'+(ext||'png'))+title(name,type))).join('')
- const a=document.querySelector('#dev-switch'),b=document.querySelector('#ui-switch'),source=document.querySelector('#project-source')
- function select(isDev){
-  a.setAttribute('aria-pressed',String(isDev));b.setAttribute('aria-pressed',String(!isDev))
-  code.hidden=!isDev;ui.hidden=isDev
-  source.href=isDev?github:framer;source.textContent=isDev?'GitHub ↗':'Framer ↗'
-  if(!document.body.classList.contains('paused'))(isDev?code:ui).animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})
+(()=>{
+ const q=id=>document.getElementById(id)
+ const dev=q('development'),ui=q('ui-work'),a=q('dev-switch'),b=q('ui-switch')
+ dev.innerHTML="<a href=\"projects/sinema.html\" style=\"--accent:#76ffdb\" class=\"screen\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-5.jpg\"></div><small>Windows cinema library</small><strong>Sinema<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/sinprice.html\" style=\"--accent:#93f5ad\" class=\"pair\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-0.jpg\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-1.jpg\"></div><small>Market extension</small><strong>SinPrice<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/sintab.html\" style=\"--accent:#ffacde\" class=\"wide\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-2.jpg\"></div><small>Firefox extension</small><strong>SinTab<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/notron.html\" style=\"--accent:#c1afff\" class=\"desk\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-7.jpg\"></div><small>Freelancer suite</small><strong>Notron<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/sinray.html\" style=\"--accent:#4efad5\" class=\"signal\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-10.jpg\"></div><small>Desktop client</small><strong>Sinray<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/tarkhineh.html\" style=\"--accent:#c6ee98\" class=\"paper\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-17.jpg\"></div><small>React · Restaurant</small><strong>Tarkhineh<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/diatom.html\" style=\"--accent:#64deff\" class=\"desk\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-14.jpg\"></div><small>React · Finance</small><strong>Diatom Bank<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/qr.html\" style=\"--accent:#78eeff\" class=\"pixel\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-13.jpg\"></div><small>React · Utility</small><strong>QR React<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/zara-redesign.html\" style=\"--accent:#ffbb91\" class=\"paper\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/preview-zara-redesign.png\"></div><small>React · Fashion UX</small><strong>Zara<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/sinab.html\" style=\"--accent:#eeeeeb\" class=\"wide\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-11.jpg\"></div><small>Framer · Personal portfolio</small><strong>SINAB<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/farahi-construction-company.html\" style=\"--accent:#ffdb61\" class=\"desk\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/preview-farahi-construction-company.png\"></div><small>Design & development</small><strong>Farahi<span aria-hidden=\"true\">↗</span></strong></a>"
+ ui.innerHTML="<a href=\"projects/zara-redesign.html\" style=\"--accent:#ffbb91\" class=\"paper\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/preview-zara-redesign.png\"></div><small>React · Fashion UX</small><strong>Zara<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/sinab.html\" style=\"--accent:#eeeeeb\" class=\"wide\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/view-11.jpg\"></div><small>Framer · Personal portfolio</small><strong>SINAB<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/farahi-construction-company.html\" style=\"--accent:#ffdb61\" class=\"desk\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/preview-farahi-construction-company.png\"></div><small>Design & development</small><strong>Farahi<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/buxi.html\" style=\"--accent:#ffbe44\" class=\"signal\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/preview-buxi.png\"></div><small>Transit · Mobile UI</small><strong>Buxi<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/nex-bank.html\" style=\"--accent:#90ef98\" class=\"screen\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/preview-nex-bank.png\"></div><small>Banking · Mobile UX</small><strong>NEX Bank<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/khatoun-shop.html\" style=\"--accent:#bde8a4\" class=\"paper\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/preview-khatoun-shop.png\"></div><small>Commerce · Mobile UI</small><strong>Khatoun Shop<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/narenji-agency.html\" style=\"--accent:#ff8957\" class=\"wide\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/preview-narenji-agency.jpg\"></div><small>Studio · Website</small><strong>Narenji Agency<span aria-hidden=\"true\">↗</span></strong></a><a href=\"projects/lux-agency.html\" style=\"--accent:#80dcff\" class=\"desk\"><div class=\"project-image\"><img alt=\"\" loading=\"lazy\" src=\"projects/preview-lux-agency.jpg\"></div><small>Studio · Website</small><strong>LUX Agency<span aria-hidden=\"true\">↗</span></strong></a>"
+ function select(d){
+  dev.hidden=!d;ui.hidden=d
+  a.setAttribute('aria-pressed',String(d));b.setAttribute('aria-pressed',String(!d))
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.body.classList.contains('paused'))(d?dev:ui).animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],350)
  }
  a.onclick=()=>select(true);b.onclick=()=>select(false)
+ if(location.search.includes('ui=1'))select(false)
 })()
