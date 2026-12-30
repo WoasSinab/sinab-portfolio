@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const hero=$('header'),deck=$('#deck'),dialog=$('dialog'),film=$('#film'),wall=$('#wall')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let paused=reduced.matches,active=0,autoTimer,category='All',shown=0,results=[],queue=[],playing,drag,hovering=false
-const picks=[61,49,58,4,36,62,38,56].map(id=>films.find(f=>f.id===id)).filter(Boolean)
+const picks=[61,49,58,4,36,7,38,56].map(id=>films.find(f=>f.id===id)).filter(Boolean)
 $('nav sup').textContent=films.length
 const still=f=>'posters/'+f.id+'.svg',clip=f=>'clips/'+f.id+'.mp4'
 const time=f=>Math.floor(f.d/60)+':'+String(f.d%60).padStart(2,'0')
