@@ -116,7 +116,7 @@ const observer=new IntersectionObserver(entries=>entries.forEach(({target,isInte
  if(isIntersecting){target.classList.remove('wait');observer.unobserve(target)}
 }),{rootMargin:'0px 0px 60px'})
 function more(){
- results.slice(shown,shown+12).forEach((f,i)=>{
+ results.slice(shown,shown+16).forEach((f,i)=>{
   const b=document.createElement('button')
   b.className='tile wait';b.style.transitionDelay=(i%4)*55+'ms'
   b.innerHTML='<span class="still"><img loading="lazy" alt="" src="'+still(f)+'"></span><strong>'+f.title+'</strong><small>'+label(f)+'</small>'
@@ -129,7 +129,7 @@ function more(){
   if(emirates(f))flag(b.querySelector('small'))
   wall.append(b);observer.observe(b)
  })
- shown+=12
+ shown+=16
  $('#more').hidden=shown>=results.length
  $('#more').textContent='Show more  ·  '+Math.max(0,results.length-shown)+' left ↓'
 }
@@ -257,3 +257,6 @@ new IntersectionObserver(es=>es.forEach(e=>{
 new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;if(!heroVisible){stop(deck);clearTimeout(autoTimer)}else if(!dialog.open)rotate(active)},{threshold:.2}).observe(hero)
 document.onvisibilitychange=schedule
 requestAnimationFrame(frame)
+/* Touch layout */
+film.addEventListener('loadedmetadata',()=>film.classList.toggle('landscape',film.videoWidth>film.videoHeight))
+film.addEventListener('emptied',()=>film.classList.remove('landscape'))
